@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="lanterns" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference · five hand-drawn scenes</p>
+      </div>
+    </div>
+    <div class="stats" aria-label="Game status">
+      <div class="stat"><label>Level</label><strong id="levelLabel">1 / 5</strong></div>
+      <div class="stat"><label>Scene</label><strong id="sceneLabel">Harbor Dawn</strong></div>
+      <div class="stat found"><label>Found</label><strong id="foundLabel">0 / 7</strong></div>
+      <div class="stat remain"><label>Remaining</label><strong id="remainLabel">7</strong></div>
+      <div class="stat"><label>Score</label><strong id="scoreLabel">0</strong></div>
+      <div class="stat"><label>Mistakes</label><strong id="mistakeLabel">○○○○○</strong></div>
+    </div>
+  </header>
+
+  <section id="timerRow">
+    <span id="timerLabel">2:00</span>
+    <div id="timerTrack"><div id="timerBar"></div></div>
+    <span id="comboLabel">Combo ×1</span>
+    <span id="messageLabel">Click a difference in either picture.</span>
+  </section>
+
+  <section id="board">
+    <figure class="panelWrap">
+      <figcaption><span>Original</span><small>left picture</small></figcaption>
+      <div class="canvasBox" id="boxLeft">
+        <canvas id="canvasLeft" width="560" height="420"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panelWrap">
+      <figcaption><span>Altered twin</span><small>right picture</small></figcaption>
+      <div class="canvasBox" id="boxRight">
+        <canvas id="canvasRight" width="560" height="420"></canvas>
+      </div>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="eyebrow" id="overlayEyebrow">Level complete</p>
+        <h2 id="overlayTitle">Every lantern lit</h2>
+        <div id="stars">★★★</div>
+        <p id="overlayText"></p>
+        <div class="cardButtons">
+          <button id="overlayPrimary" type="button">Next scene</button>
+          <button id="overlaySecondary" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div id="dots" aria-label="Difference progress"></div>
+    <div class="buttons">
+      <button id="hintButton" type="button">💡 Hint <span id="hintCount">3</span> <kbd>H</kbd></button>
+      <button id="zoomButton" type="button">🔎 Magnifier <kbd>M</kbd></button>
+      <button id="pauseButton" type="button">⏸ Pause <kbd>P</kbd></button>
+      <button id="soundButton" type="button">🔊 Sound</button>
+      <button id="restartButton" type="button">↻ Restart <kbd>R</kbd></button>
+    </div>
+    <nav id="levelNav" aria-label="Choose a scene"></nav>
+  </section>
+
+  <footer>
+    <span>Click either panel · wrong clicks cost 5 seconds · five mistakes end the scene</span>
+    <span>Keys: <kbd>H</kbd> hint · <kbd>M</kbd> magnifier · <kbd>P</kbd> pause · <kbd>1</kbd>–<kbd>5</kbd> scenes</span>
+  </footer>
+  <canvas id="lens" width="180" height="180" hidden></canvas>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
